@@ -5,6 +5,7 @@ import { UsersDashboardComponent } from "./components/users-dashboard/users-dash
 import { ProductDashboardComponent } from "./components/product-dashboard/product-dashboard.component";
 import { FairsDashboardComponent } from "./components/fairs-dashboard/fairs-dashboard.component";
 import { ReactiveFormComponent } from "./components/reactive-form/reactive-form.component";
+import { PostComponent } from "./components/post/post.component";
 
 const routs: Routes = [
     {
@@ -32,6 +33,10 @@ const routs: Routes = [
     {
         path: 'form',
         component: ReactiveFormComponent
+    },
+    {
+        path: 'post',
+        component: PostComponent
     }
 ];
 

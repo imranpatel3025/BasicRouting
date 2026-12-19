@@ -10,6 +10,11 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { AppRoutingDashboard } from 'src/app/app-routing.module';
 import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { OneComponent } from './components/one/one.component';
+import { TwoComponent } from './components/two/two.component';
+import { ThreeComponent } from './components/three/three.component';
+import { PostsComponent } from './components/posts/posts.component';
+import { PostComponent } from './components/post/post.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -18,7 +23,12 @@ import { ReactiveFormsModule } from '@angular/forms';
     UsersDashboardComponent,
     FairsDashboardComponent,
     NavbarComponent,
-    ReactiveFormComponent
+    ReactiveFormComponent,
+    OneComponent,
+    TwoComponent,
+    ThreeComponent,
+    PostsComponent,
+    PostComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,27 @@
+<div class="card">
+    <div class="card-body">
+
+
+        <form [formGroup]="postForm" (ngSubmit)="onAddPost()">
+            <div class="form-group">
+                <label for="title">Title*</label>
+                <input type="text" class="form-control" formControlName="title">
+            </div>
+            <div class="form-group">
+                <label for="body">Content*</label>
+                <textarea rows="4" class="form-control" formControlName="body">
+            </textarea>
+            </div>
+            <div class="form-group">
+                <label for="userId">User ID*</label>
+                <select type="text" class="form-control" formControlName="userId">
+                    <option [value]="val" *ngFor="let val of [1,2,3,4,5,6,7,8,9,10]">
+                        {{val}}
+                    </option>
+                </select>
+            </div>
+
+            <button class="btn btn-sm btn-primary btn-block">Add Post</button>
+        </form>
+    </div>
+</div>
