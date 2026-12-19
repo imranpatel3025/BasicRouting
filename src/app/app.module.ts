@@ -8,7 +8,8 @@ import { UsersDashboardComponent } from './components/users-dashboard/users-dash
 import { FairsDashboardComponent } from './components/fairs-dashboard/fairs-dashboard.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { AppRoutingDashboard } from 'src/app/app-routing.module';
-
+import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
+import { ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     AppComponent,
@@ -16,11 +17,13 @@ import { AppRoutingDashboard } from 'src/app/app-routing.module';
     ProductDashboardComponent,
     UsersDashboardComponent,
     FairsDashboardComponent,
-    NavbarComponent
+    NavbarComponent,
+    ReactiveFormComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingDashboard
+    AppRoutingDashboard,
+    ReactiveFormsModule
 ],
   providers: [],
   bootstrap: [AppComponent]
