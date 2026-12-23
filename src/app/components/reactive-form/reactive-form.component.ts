@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { countries } from 'src/app/const/counties';
 import { empIDvalidation } from 'src/app/validators/empValidation';
+import { IsEmailExist } from 'src/app/validators/isEmailExist';
+import { CustomRegex } from 'src/app/validators/validators';
 
 @Component({
   selector: 'app-reactive-form',
@@ -61,7 +63,10 @@ export class ReactiveFormComponent implements OnInit {
   onLoadControls() {
     this.signUpForm = new FormGroup({
       username: new FormControl(null, [Validators.required, Validators.minLength(5), Validators.maxLength(12)]),
-      email: new FormControl(null, [Validators.required]),
+      email: new FormControl(null, 
+        [Validators.required, Validators.pattern(CustomRegex.email)],
+        [IsEmailExist.isEmailExistValidator]
+      ),
       empId: new FormControl(null, [Validators.required, empIDvalidation.isEmpValid]),
       gender: new FormControl('Male'),
       address: new FormGroup({
@@ -183,12 +188,14 @@ export class ReactiveFormComponent implements OnInit {
 
 
   confirmPasswordHandler() {
-    const password = this.signUpForm.get('password')?.value
+    const password = this.signUpForm.get('password')
+    console.log(password);
+    
     const confirmpassword = this.signUpForm.get('confirmpassword')
 
     confirmpassword?.valueChanges
       .subscribe(val => {
-        if (val === password) {
+        if (val === password?.value) {
           confirmpassword.setErrors(null)
         } else {
           confirmpassword.setErrors({
