@@ -86,7 +86,10 @@ export class ReactiveFormComponent implements OnInit {
       }),
       isSameAddress: new FormControl({ value: false, disabled: true }),
       skills: new FormArray([]),
-      password: new FormControl(null, [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/)]),
+      password: new FormControl(null, [Validators.required,
+         Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/),
+        Validators.maxLength(8)
+      ]),
       confirmpassword: new FormControl({ value: null, disabled: true }, [Validators.required]),
       dependents: new FormArray([
 
@@ -171,6 +174,10 @@ export class ReactiveFormComponent implements OnInit {
     return this.signUpForm.get('skills') as FormArray
   }
 
+  get passwordControl(){
+    return this.signUpForm.get('password')
+  }
+
   passwordHandler() {
     const password = this.signUpForm.get('password')
     const confirmpassword = this.signUpForm.get('confirmpassword')
@@ -221,6 +228,10 @@ export class ReactiveFormComponent implements OnInit {
     console.log(i);
     this.skillsArr.removeAt(i)
 
+  }
+
+  onRemoveDependent(i: number){
+    this.dependent.removeAt(i)
   }
 
 

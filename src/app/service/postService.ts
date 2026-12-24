@@ -1,7 +1,9 @@
 import { Injectable } from "@angular/core";
 import { Ipost } from "../model/post";
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class PostService {
      postArr : Array<Ipost> =[
             {
